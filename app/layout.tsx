@@ -3,11 +3,13 @@ import type { Metadata } from "next"
 import { Syne } from "next/font/google"
 import { ThemeProvider } from "@/components/theme-provider"
 import { I18nProvider } from "@/hooks/use-i18n"
+import { CartProvider } from "@/lib/cart-context"
 import { SkipLink } from "@/components/skip-link"
 import { ErrorBoundary } from "@/components/error-boundary"
 import { AnnouncementBar } from "@/components/announcement-bar"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
+import { Toaster } from "sonner"
 import "./globals.css"
 
 const syne = Syne({
@@ -33,17 +35,20 @@ export default function RootLayout({
       <body>
         <ErrorBoundary>
           <I18nProvider>
-            <SkipLink />
-            <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-              <div className="min-h-screen flex flex-col">
-                <AnnouncementBar />
-                <SiteHeader />
-                <main className="flex-1" id="main-content">
-                  {children}
-                </main>
-                <SiteFooter />
-              </div>
-            </ThemeProvider>
+            <CartProvider>
+              <SkipLink />
+              <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+                <div className="min-h-screen flex flex-col">
+                  <AnnouncementBar />
+                  <SiteHeader />
+                  <main className="flex-1" id="main-content">
+                    {children}
+                  </main>
+                  <SiteFooter />
+                </div>
+                <Toaster position="bottom-right" />
+              </ThemeProvider>
+            </CartProvider>
           </I18nProvider>
         </ErrorBoundary>
       </body>

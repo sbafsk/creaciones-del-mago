@@ -24,10 +24,17 @@ interface Product {
 
 interface ProductListItemProps {
   product: Product
+  onAddToCart?: (productId: string) => void
 }
 
-export function ProductListItem({ product }: ProductListItemProps) {
+export function ProductListItem({ product, onAddToCart }: ProductListItemProps) {
   const isOutOfStock = product.stockStatus === "out_of_stock"
+
+  const handleAddToCart = () => {
+    if (onAddToCart && !isOutOfStock) {
+      onAddToCart(product.id)
+    }
+  }
 
   return (
     <Card className="group hover:shadow-lg transition-all duration-300 border-border hover:border-violet-600/50">
@@ -95,7 +102,7 @@ export function ProductListItem({ product }: ProductListItemProps) {
 
             {/* Actions */}
             <div className="flex gap-2">
-              <Button size="sm" disabled={isOutOfStock}>
+              <Button size="sm" disabled={isOutOfStock} onClick={handleAddToCart}>
                 <ShoppingCart className="h-4 w-4 mr-2" />
                 {isOutOfStock ? "Agotado" : "Agregar al Carrito"}
               </Button>

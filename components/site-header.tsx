@@ -4,16 +4,15 @@ import { useState, useCallback, useMemo } from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Badge } from "@/components/ui/badge"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
-import { Search, ShoppingCart, Menu, MessageCircle } from "lucide-react"
+import { Search, Menu, MessageCircle } from "lucide-react"
 import { useI18n } from "@/hooks/use-i18n"
-import { BUSINESS_INFO, UI_CONSTANTS, ACCESSIBILITY } from "@/lib/constants"
+import { CartSheet } from "@/components/cart-sheet"
+import { BUSINESS_INFO, ACCESSIBILITY } from "@/lib/constants"
 
 export function SiteHeader() {
   const [isOpen, setIsOpen] = useState(false)
   const { t } = useI18n()
-  const cartItemCount = UI_CONSTANTS.cart.mockItemCount
 
   const navigation = useMemo(() => [
     { name: t("navigation.home"), href: "/" },
@@ -76,23 +75,7 @@ export function SiteHeader() {
             </div>
 
             {/* Cart */}
-            <Button
-              variant="ghost"
-              size="sm"
-              className="relative"
-              aria-label={t("accessibility.cartItems", { count: cartItemCount })}
-            >
-              <ShoppingCart className="h-5 w-5" />
-              {cartItemCount > 0 && (
-                <Badge
-                  variant="destructive"
-                  className="absolute -top-2 -right-2 h-5 w-5 flex items-center justify-center p-0 text-xs"
-                  aria-hidden="true"
-                >
-                  {cartItemCount}
-                </Badge>
-              )}
-            </Button>
+            <CartSheet />
 
             {/* WhatsApp - Mobile sticky CTA */}
             <Button size="sm" className="hidden sm:flex bg-green-600 hover:bg-green-700">
