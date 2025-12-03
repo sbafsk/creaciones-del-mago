@@ -38,7 +38,7 @@ export default function AdminLoginPage() {
         router.push("/admin/dashboard")
         router.refresh()
       }
-    } catch (error) {
+    } catch {
       toast.error("Error", {
         description: "Ocurrió un error al iniciar sesión",
       })

@@ -3,7 +3,7 @@ import { sql } from "@vercel/postgres"
 import { auth } from "@/auth"
 
 // GET single product
-export async function GET(request: Request, { params }: { params: { id: string } }) {
+export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const session = await auth()
 
@@ -11,9 +11,11 @@ export async function GET(request: Request, { params }: { params: { id: string }
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
     }
 
+    const { id } = await params
+
     const { rows } = await sql`
       SELECT * FROM products
-      WHERE id = ${params.id}
+      WHERE id = ${id}
     `
 
     if (rows.length === 0) {
@@ -28,7 +30,7 @@ export async function GET(request: Request, { params }: { params: { id: string }
 }
 
 // PUT update product
-export async function PUT(request: Request, { params }: { params: { id: string } }) {
+export async function PUT(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const session = await auth()
 
@@ -36,6 +38,7 @@ export async function PUT(request: Request, { params }: { params: { id: string }
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
     }
 
+    const { id } = await params
     const data = await request.json()
 
     const { rows } = await sql`
@@ -57,7 +60,7 @@ export async function PUT(request: Request, { params }: { params: { id: string }
         material = ${data.material || ""},
         color = ${data.color || ""},
         updated_at = CURRENT_TIMESTAMP
-      WHERE id = ${params.id}
+      WHERE id = ${id}
       RETURNING *
     `
 
@@ -73,7 +76,7 @@ export async function PUT(request: Request, { params }: { params: { id: string }
 }
 
 // DELETE product
-export async function DELETE(request: Request, { params }: { params: { id: string } }) {
+export async function DELETE(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const session = await auth()
 
@@ -81,9 +84,11 @@ export async function DELETE(request: Request, { params }: { params: { id: strin
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
     }
 
+    const { id } = await params
+
     const { rows } = await sql`
       DELETE FROM products
-      WHERE id = ${params.id}
+      WHERE id = ${id}
       RETURNING id
     `
 
@@ -91,7 +96,7 @@ export async function DELETE(request: Request, { params }: { params: { id: strin
       return NextResponse.json({ error: "Product not found" }, { status: 404 })
     }
 
-    return NextResponse.json({ success: true, id: params.id })
+    return NextResponse.json({ success: true, id })
   } catch (error) {
     console.error("Error deleting product:", error)
     return NextResponse.json({ error: "Failed to delete product" }, { status: 500 })

@@ -32,7 +32,7 @@ export default function ProductsPage() {
       if (!response.ok) throw new Error("Failed to fetch products")
       const data = await response.json()
       setProducts(data)
-    } catch (error) {
+    } catch {
       toast.error("Error al cargar productos")
     } finally {
       setIsLoading(false)
@@ -51,7 +51,7 @@ export default function ProductsPage() {
 
       toast.success("Producto eliminado")
       fetchProducts()
-    } catch (error) {
+    } catch {
       toast.error("Error al eliminar producto")
     }
   }
